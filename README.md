@@ -1,6 +1,6 @@
-# Terrain 6 — Connected Sports Scoreboard & Real-Time Web Supervision
+# Connected Sports Scoreboard & Real-Time Web Supervision
 
-Prototype de tableau d'affichage sportif connecté (**Terrain 6**) combinant une commande locale sur **ESP32**, un affichage **OLED SSD1306**, un capteur **DHT22** (température et humidité), un **buzzer** et un **dashboard web temps réel** (`stade.html`) synchronisé via **MQTT** (`HiveMQ`).
+Prototype de tableau d'affichage sportif connecté combinant une commande locale sur **ESP32**, un affichage **OLED SSD1306**, un capteur **DHT22** (température et humidité), un **buzzer** et un **dashboard web temps réel** (`stade.html`) synchronisé via **MQTT** (`HiveMQ`).
 
 
 - **Matériel local (ESP32)** : lecture des 4 boutons avec anti-rebond logiciel et gestion des appuis courts/longs, décompte du match de `90:00`, affichage local sur OLED SSD1306 (I2C), retour sonore par buzzer et lecture périodique du capteur DHT22.
