@@ -1,0 +1,27 @@
+PROJET : TERRAIN 6 — TABLEAU DE SCORE & SUPERVISION TEMPS RÉEL (ESP32, MQTT & WEB)
+
+1. RÉSUMÉ COURT (POUR CARTE PROJET / APERÇU)
+Système de chronométrage et d'affichage sportif connecté (90 minutes, gestion des buts pour deux équipes, retour sonore par buzzer, écran OLED SSD1306 et capteur DHT22). Synchronisation bidirectionnelle en temps réel via MQTT (HiveMQ) avec un dashboard web interactif (stade.html) sécurisé par code PIN pour le personnel.
+
+2. DESCRIPTION DÉTAILLÉE (POUR PAGE PROJET)
+Présentation générale :
+Terrain 6 est un prototype de tableau d'affichage et de supervision sportive conçu autour d'un microcontrôleur ESP32. L'objectif était de combiner une commande directe et fiable sur le terrain avec une visualisation en direct sur écran web, tout en conservant une architecture claire et modulaire.
+
+Fonctionnalités & architecture technique :
+- Interface locale & logique de match : 4 boutons-poussoirs avec anti-rebond logiciel et gestion des appuis courts et longs (Start/Pause, +1 / -1 but pour TEAM A et TEAM B, réinitialisation à 90:00), complétés par un buzzer pour signaler les événements clés.
+- Affichage & télémétrie : affichage local en direct du chronomètre, de l'état du match et des scores sur un écran OLED SSD1306 (I2C), associé à un capteur DHT22 pour le suivi de la température et de l'humidité ambiantes.
+- Communication temps réel (Wi-Fi / MQTT) : échange de messages JSON sur le broker HiveMQ (topic d'état pour la télémétrie et topic de commande pour le contrôle distant), avec une boucle non bloquante optimisée pour réduire la latence.
+- Dashboard web (stade.html) : interface web réactive affichant le chronomètre (avec interpolation fluide entre deux mises à jour), les scores des deux équipes, les données capteurs, une animation dédiée lors des buts et un panneau de contrôle staff protégé par mot de passe.
+
+Démarche & fiabilisation :
+Le développement a suivi une approche progressive : validation d'abord du comportement matériel et du chronomètre local, simplification du montage en retirant les éléments d'éclairage superflus afin de stabiliser le système principal, puis optimisation du cycle MQTT pour une supervision réactive.
+
+3. COMPÉTENCES & OUTILS MIS EN AVANT
+- Systèmes embarqués : ESP32, C/C++ (Arduino), gestion non bloquante (millis()), anti-rebond logiciel.
+- Périphériques & capteurs : écran OLED SSD1306 (I2C), capteur DHT22, buzzer, boutons-poussoirs.
+- IoT & supervision : Wi-Fi, protocole MQTT (HiveMQ), payloads JSON, synchronisation bidirectionnelle.
+- Web & simulation : dashboard web HTML/CSS/JS (MQTT.js), simulation matérielle sur Wokwi.
+
+4. VERSION ANGLAISE (ENGLISH VERSION)
+Terrain 6 — Real-Time Sports Scoreboard & Web Supervision (ESP32 & MQTT)
+Developed a connected match scoreboard prototype featuring a 90-minute timer, two-team score management with short/long button press detection, buzzer feedback, an I2C SSD1306 OLED display, and DHT22 temperature/humidity sensing. Bidirectional JSON state and command synchronization runs over MQTT (HiveMQ) with a real-time web dashboard (stade.html) protected by a staff PIN.
