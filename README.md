@@ -4,7 +4,7 @@ Prototype de tableau d'affichage sportif connecté (**Terrain 6**) combinant une
 
 ## Architecture du système
 
-![Architecture du système Terrain 6](docs/architecture-terrain6.png)
+![Architecture du système Terrain 6](Docs/architecture-terrain6.png)
 
 - **Matériel local (ESP32)** : lecture des 4 boutons avec anti-rebond logiciel et gestion des appuis courts/longs, décompte du match de `90:00`, affichage local sur OLED SSD1306 (I2C), retour sonore par buzzer et lecture périodique du capteur DHT22.
 - **Transport MQTT (`broker.hivemq.com`)** : échange bidirectionnel de messages JSON entre l'ESP32 et l'interface web.
